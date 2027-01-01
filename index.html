@@ -1,381 +1,221 @@
-```html
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXORA | منصة التواصل والتجارة</title>
-<style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--brand:#2457d6;--line:#e4e8f0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
-header{background:#14264b;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0 0 7px;font-size:30px}
-header p{margin:0;color:#dbe5ff}
-main{max-width:900px;margin:22px auto;padding:0 14px;display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px #15264b0a}
-h2{font-size:20px;margin:0 0 14px}
-h3{margin:0 0 8px;font-size:17px}
-input,textarea,button{font:inherit}
-input,textarea{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:9px;margin:6px 0 10px;background:white}
-textarea{min-height:90px;resize:vertical}
-button{border:0;border-radius:9px;background:var(--brand);color:white;padding:11px 16px;cursor:pointer;margin:4px}
-button.secondary{background:#e9eefb;color:#19366f}
-button:disabled{opacity:.55;cursor:not-allowed}
-.muted{color:var(--muted);font-size:14px}
-.row,.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.hidden{display:none!important}
-.item{border-top:1px solid var(--line);padding:14px 0}
-.item:first-child{border-top:0}
-.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
-.status{padding:10px;border-radius:9px;background:#edf3ff;color:#183b83;white-space:pre-wrap}
-.status.error{background:#fff0ef;color:#8e2119}
-.tabs{margin-bottom:12px}
-.tabs button.active{background:#14264b;color:white}
-.price{font-weight:bold;color:#176b3a}
-.post-media{display:block;width:100%;max-height:480px;object-fit:contain;background:#f0f2f5;border-radius:10px;margin-top:10px}
-footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXORA | منصة التواصل والتجارة</title>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--brand:#2457d6;--line:#e4e8f0;--danger:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+    header{background:#14264b;color:white;padding:22px 16px;text-align:center}
+    header h1{margin:0 0 7px;font-size:30px;letter-spacing:1px}header p{margin:0;color:#dbe5ff}
+    main{max-width:900px;margin:22px auto;padding:0 14px;display:grid;gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px #15264b0a}
+    h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 8px;font-size:17px}
+    input,textarea,button{font:inherit}input,textarea{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:9px;margin:6px 0 10px;background:white}
+    textarea{min-height:90px;resize:vertical}button{border:0;border-radius:9px;background:var(--brand);color:white;padding:11px 16px;cursor:pointer;margin:4px 4px 4px 0}
+    button.secondary{background:#e9eefb;color:#19366f}button.danger{background:var(--danger)}
+    button:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}
+    .hidden{display:none!important}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-child{border-top:0}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}.status{padding:10px;border-radius:9px;background:#edf3ff;color:#183b83;white-space:pre-wrap}
+    .status.error{background:#fff0ef;color:#8e2119}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .tabs button.active{background:#14264b;color:white}.price{font-weight:bold;color:#176b3a}
+    footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+  </style>
 </head>
 <body>
 <header>
-<h1>NEXORA</h1>
-<p>منصة عالمية للتواصل والتجارة الإلكترونية</p>
+  <h1>NEXORA</h1>
+  <p>منصة عالمية للتواصل والتجارة الإلكترونية</p>
 </header>
-
 <main>
-<section class="card">
-<h2>الحساب</h2>
-<div id="authArea">
-<input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
-<div class="row">
-<button id="registerBtn">إنشاء حساب</button>
-<button id="loginBtn" class="secondary">تسجيل الدخول</button>
-</div>
-<p class="muted">أنشئ حساباً بالبريد الإلكتروني وكلمة المرور، أو سجّل الدخول إذا كان لديك حساب.</p>
-</div>
-<div id="userArea" class="hidden">
-<p>مرحباً، <strong id="userEmail"></strong></p>
-<button id="logoutBtn" class="secondary">تسجيل الخروج</button>
-</div>
-<div id="status" class="status" role="status">جارٍ الاتصال بخدمات Firebase...</div>
-</section>
+  <section class="card">
+    <h2>الحساب</h2>
+    <div id="authArea">
+      <input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
+      <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+      <div class="row">
+        <button id="registerBtn">إنشاء حساب</button>
+        <button id="loginBtn" class="secondary">تسجيل الدخول</button>
+      </div>
+      <p class="muted">أنشئ حساباً بالبريد الإلكتروني وكلمة المرور، أو سجّل الدخول إذا كان لديك حساب.</p>
+    </div>
+    <div id="userArea" class="hidden">
+      <p>مرحباً، <strong id="userEmail"></strong></p>
+      <button id="logoutBtn" class="secondary">تسجيل الخروج</button>
+    </div>
+    <div id="status" class="status" role="status">جارٍ الاتصال بخدمات Firebase...</div>
+  </section>
 
-<section id="appArea" class="hidden">
-<div class="card">
-<div class="tabs">
-<button class="active" data-tab="posts">المنشورات</button>
-<button class="secondary" data-tab="market">السوق التجاري</button>
-</div>
-
-<section id="postsTab">
-<h2>شارك منشوراً</h2>
-<textarea id="postText" placeholder="اكتب ما تريد مشاركته..."></textarea>
-<label for="postFile">إرفاق صورة أو فيديو:</label>
-<input id="postFile" type="file" accept="image/*,video/*">
-<p class="muted">الحد الأقصى لحجم الملف 50 ميغابايت.</p>
-<button id="publishBtn">نشر الآن</button>
-<h2>أحدث المنشورات</h2>
-<div id="postsList"><p class="muted">جارٍ تحميل المنشورات...</p></div>
-</section>
-
-<section id="marketTab" class="hidden">
-<h2>أضف منتجاً إلى السوق</h2>
-<input id="productName" placeholder="اسم المنتج">
-<textarea id="productDescription" placeholder="وصف المنتج"></textarea>
-<input id="productPrice" type="number" min="0" step="0.01" placeholder="السعر">
-<input id="productCurrency" maxlength="8" value="MRU" placeholder="العملة (مثال: MRU)">
-<button id="addProductBtn">إضافة المنتج</button>
-<h2>المنتجات المعروضة</h2>
-<div id="productsList"><p class="muted">جارٍ تحميل المنتجات...</p></div>
-</section>
-</div>
-</section>
+  <section id="appArea" class="hidden">
+    <div class="card">
+      <div class="tabs">
+        <button class="active" data-tab="posts">المنشورات</button>
+        <button class="secondary" data-tab="market">السوق التجاري</button>
+      </div>
+      <section id="postsTab">
+        <h2>شارك منشوراً</h2>
+        <textarea id="postText" placeholder="اكتب ما تريد مشاركته..."></textarea>
+        <button id="publishBtn">نشر الآن</button>
+        <p class="muted">هذه النسخة تحفظ النصوص في قاعدة البيانات. رفع الصور والفيديوهات يحتاج إعداد خدمة تخزين منفصلة.</p>
+        <h2>أحدث المنشورات</h2>
+        <div id="postsList"><p class="muted">جارٍ تحميل المنشورات...</p></div>
+      </section>
+      <section id="marketTab" class="hidden">
+        <h2>أضف منتجاً إلى السوق</h2>
+        <input id="productName" placeholder="اسم المنتج">
+        <textarea id="productDescription" placeholder="وصف المنتج"></textarea>
+        <input id="productPrice" type="number" min="0" step="0.01" placeholder="السعر">
+        <input id="productCurrency" maxlength="8" value="MRU" placeholder="العملة (مثال: MRU)">
+        <button id="addProductBtn">إضافة المنتج</button>
+        <h2>المنتجات المعروضة</h2>
+        <div id="productsList"><p class="muted">جارٍ تحميل المنتجات...</p></div>
+      </section>
+    </div>
+  </section>
 </main>
-
 <footer>© NEXORA</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
-signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
-apiKey:"AIzaSyDCCxWGwNDbJwebr4zwbBoQmsfSASu7pRk",
-authDomain:"nexora-4af44.firebaseapp.com",
-projectId:"nexora-4af44",
-storageBucket:"nexora-4af44.firebasestorage.app",
-messagingSenderId:"67564784860",
-appId:"1:67564784860:web:b64a307818ed884c107819"
-};
+  const firebaseConfig = {
+    apiKey: "AIzaSyDCCxWGwNDbJwebr4zwbBoQmsfSASu7pRk",
+    authDomain: "nexora-4af44.firebaseapp.com",
+    projectId: "nexora-4af44",
+    storageBucket: "nexora-4af44.firebasestorage.app",
+    messagingSenderId: "67564784860",
+    appId: "1:67564784860:web:b64a307818ed884c107819"
+  };
 
-const SUPABASE_URL="https://yuwccwwzqphupluwyswj.supabase.co";
-const SUPABASE_KEY="sb_publishable_ND7mkGcbIGVfdJUZEUZ03A_WgULlGp5";
-const SUPABASE_BUCKET="NEXORA";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = id => document.getElementById(id);
+  const statusBox = $("status");
+  let stopPosts = null, stopProducts = null;
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-const statusBox=$("status");
-let stopPosts=null;
-let stopProducts=null;
+  function showStatus(message, isError=false) {
+    statusBox.textContent = message;
+    statusBox.classList.toggle("error", isError);
+  }
+  function requireUser() {
+    if (!auth.currentUser) throw new Error("سجّل الدخول أولاً.");
+    return auth.currentUser;
+  }
+  function safeText(value) {
+    const node = document.createElement("span");
+    node.textContent = value == null ? "" : String(value);
+    return node;
+  }
 
-function showStatus(message,isError=false){
-statusBox.textContent=message;
-statusBox.classList.toggle("error",isError);
-}
+  $("registerBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim(), password = $("password").value;
+    if (!email || password.length < 6) return showStatus("أدخل بريداً إلكترونياً وكلمة مرور من 6 أحرف على الأقل.", true);
+    try { await createUserWithEmailAndPassword(auth, email, password); showStatus("تم إنشاء الحساب بنجاح."); }
+    catch(e) { showStatus("تعذر إنشاء الحساب: " + e.message, true); }
+  });
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim(), password = $("password").value;
+    if (!email || !password) return showStatus("أدخل البريد الإلكتروني وكلمة المرور.", true);
+    try { await signInWithEmailAndPassword(auth, email, password); showStatus("تم تسجيل الدخول."); }
+    catch(e) { showStatus("تعذر تسجيل الدخول: " + e.message, true); }
+  });
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await signOut(auth); showStatus("تم تسجيل الخروج."); }
+    catch(e) { showStatus("حدث خطأ أثناء تسجيل الخروج: " + e.message, true); }
+  });
 
-function requireUser(){
-if(!auth.currentUser) throw new Error("سجّل الدخول أولاً.");
-return auth.currentUser;
-}
+  function renderCollection(target, docs, kind) {
+    const root = $(target);
+    root.replaceChildren();
+    if (!docs.length) {
+      const p = document.createElement("p"); p.className = "muted";
+      p.textContent = kind === "post" ? "لا توجد منشورات حتى الآن." : "لا توجد منتجات حتى الآن.";
+      root.append(p); return;
+    }
+    docs.forEach(docSnap => {
+      const data = docSnap.data();
+      const item = document.createElement("article"); item.className = "item";
+      const heading = document.createElement("h3");
+      heading.textContent = kind === "post" ? (data.email || "مستخدم NEXORA") : (data.name || "منتج");
+      const meta = document.createElement("div"); meta.className = "meta";
+      meta.textContent = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString("ar") : "حديثاً";
+      item.append(heading, meta);
+      if (kind === "post") {
+        const body = document.createElement("p"); body.textContent = data.text || ""; item.append(body);
+      } else {
+        const desc = document.createElement("p"); desc.textContent = data.description || "";
+        const price = document.createElement("p"); price.className = "price";
+        price.textContent = `${data.price ?? ""} ${data.currency || "MRU"}`;
+        item.append(desc, price);
+      }
+      root.append(item);
+    });
+  }
 
-async function uploadMedia(file,user){
-if(!file)return null;
+  $("publishBtn").addEventListener("click", async () => {
+    const text = $("postText").value.trim();
+    if (!text) return showStatus("اكتب محتوى المنشور أولاً.", true);
+    try {
+      const user = requireUser();
+      await addDoc(collection(db, "posts"), { text, uid: user.uid, email: user.email || "", createdAt: serverTimestamp() });
+      $("postText").value = ""; showStatus("تم نشر المنشور.");
+    } catch(e) { showStatus("تعذر نشر المنشور: " + e.message, true); }
+  });
 
-if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){
-throw new Error("اختر صورة أو فيديو صالحاً.");
-}
+  $("addProductBtn").addEventListener("click", async () => {
+    const name = $("productName").value.trim();
+    const description = $("productDescription").value.trim();
+    const price = Number($("productPrice").value);
+    const currency = $("productCurrency").value.trim() || "MRU";
+    if (!name || !description || $("productPrice").value === "" || !Number.isFinite(price) || price < 0)
+      return showStatus("أدخل اسم المنتج ووصفه وسعراً صحيحاً.", true);
+    try {
+      const user = requireUser();
+      await addDoc(collection(db, "products"), { name, description, price, currency, uid: user.uid, email: user.email || "", createdAt: serverTimestamp() });
+      $("productName").value = ""; $("productDescription").value = ""; $("productPrice").value = "";
+      showStatus("تمت إضافة المنتج إلى السوق.");
+    } catch(e) { showStatus("تعذرت إضافة المنتج: " + e.message, true); }
+  });
 
-if(file.size>50*1024*1024){
-throw new Error("حجم الملف أكبر من 50 ميغابايت.");
-}
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-tab]").forEach(b => { b.classList.remove("active"); b.classList.add("secondary"); });
+      button.classList.add("active"); button.classList.remove("secondary");
+      $("postsTab").classList.toggle("hidden", button.dataset.tab !== "posts");
+      $("marketTab").classList.toggle("hidden", button.dataset.tab !== "market");
+    });
+  });
 
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const uniqueName=Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
-const objectPath=user.uid+"/"+uniqueName;
-const encodedPath=objectPath.split("/").map(encodeURIComponent).join("/");
-const uploadUrl=SUPABASE_URL+"/storage/v1/object/"+SUPABASE_BUCKET+"/"+encodedPath;
-
-const response=await fetch(uploadUrl,{
-method:"POST",
-headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":"Bearer "+SUPABASE_KEY,
-"Content-Type":file.type,
-"x-upsert":"false"
-},
-body:file
-});
-
-if(!response.ok){
-const errorText=await response.text();
-throw new Error("فشل رفع الملف: "+errorText);
-}
-
-return {
-url:SUPABASE_URL+"/storage/v1/object/public/"+SUPABASE_BUCKET+"/"+encodedPath,
-type:file.type.startsWith("video/")?"video":"image",
-name:file.name
-};
-}
-
-function renderCollection(target,docs,kind){
-const root=$(target);
-root.replaceChildren();
-
-if(!docs.length){
-const p=document.createElement("p");
-p.className="muted";
-p.textContent=kind==="post"?"لا توجد منشورات حتى الآن.":"لا توجد منتجات حتى الآن.";
-root.append(p);
-return;
-}
-
-docs.forEach(docSnap=>{
-const data=docSnap.data();
-const item=document.createElement("article");
-item.className="item";
-
-const heading=document.createElement("h3");
-heading.textContent=kind==="post"?(data.email||"مستخدم NEXORA"):(data.name||"منتج");
-
-const meta=document.createElement("div");
-meta.className="meta";
-meta.textContent=data.createdAt?.toDate?data.createdAt.toDate().toLocaleString("ar"):"حديثاً";
-item.append(heading,meta);
-
-if(kind==="post"){
-const body=document.createElement("p");
-body.textContent=data.text||"";
-item.append(body);
-
-if(data.media?.url){
-let mediaElement;
-if(data.media.type==="video"){
-mediaElement=document.createElement("video");
-mediaElement.controls=true;
-mediaElement.playsInline=true;
-}else{
-mediaElement=document.createElement("img");
-mediaElement.alt="صورة منشور NEXORA";
-}
-mediaElement.src=data.media.url;
-mediaElement.className="post-media";
-item.append(mediaElement);
-}
-}else{
-const desc=document.createElement("p");
-desc.textContent=data.description||"";
-const price=document.createElement("p");
-price.className="price";
-price.textContent=`${data.price??""} ${data.currency||"MRU"}`;
-item.append(desc,price);
-}
-root.append(item);
-});
-}
-
-$("registerBtn").addEventListener("click",async()=>{
-const email=$("email").value.trim();
-const password=$("password").value;
-if(!email||password.length<6){
-return showStatus("أدخل بريداً إلكترونياً وكلمة مرور من 6 أحرف على الأقل.",true);
-}
-try{
-await createUserWithEmailAndPassword(auth,email,password);
-showStatus("تم إنشاء الحساب بنجاح.");
-}catch(e){
-showStatus("تعذر إنشاء الحساب: "+e.message,true);
-}
-});
-
-$("loginBtn").addEventListener("click",async()=>{
-const email=$("email").value.trim();
-const password=$("password").value;
-if(!email||!password)return showStatus("أدخل البريد الإلكتروني وكلمة المرور.",true);
-try{
-await signInWithEmailAndPassword(auth,email,password);
-showStatus("تم تسجيل الدخول.");
-}catch(e){
-showStatus("تعذر تسجيل الدخول: "+e.message,true);
-}
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
-try{
-await signOut(auth);
-showStatus("تم تسجيل الخروج.");
-}catch(e){
-showStatus("حدث خطأ أثناء تسجيل الخروج: "+e.message,true);
-}
-});
-
-$("publishBtn").addEventListener("click",async()=>{
-const text=$("postText").value.trim();
-const file=$("postFile").files[0];
-
-if(!text&&!file){
-return showStatus("اكتب منشوراً أو اختر صورة أو فيديو.",true);
-}
-
-const button=$("publishBtn");
-button.disabled=true;
-
-try{
-const user=requireUser();
-showStatus(file?"جارٍ رفع الملف ونشر المنشور...":"جارٍ نشر المنشور...");
-
-const media=await uploadMedia(file,user);
-
-await addDoc(collection(db,"posts"),{
-text,
-uid:user.uid,
-email:user.email||"",
-media,
-createdAt:serverTimestamp()
-});
-
-$("postText").value="";
-$("postFile").value="";
-showStatus("تم نشر المنشور بنجاح.");
-}catch(e){
-showStatus("تعذر نشر المنشور: "+e.message,true);
-}finally{
-button.disabled=false;
-}
-});
-
-$("addProductBtn").addEventListener("click",async()=>{
-const name=$("productName").value.trim();
-const description=$("productDescription").value.trim();
-const price=Number($("productPrice").value);
-const currency=$("productCurrency").value.trim()||"MRU";
-
-if(!name||!description||$("productPrice").value===""||!Number.isFinite(price)||price<0){
-return showStatus("أدخل اسم المنتج ووصفه وسعراً صحيحاً.",true);
-}
-
-try{
-const user=requireUser();
-await addDoc(collection(db,"products"),{
-name,description,price,currency,
-uid:user.uid,
-email:user.email||"",
-createdAt:serverTimestamp()
-});
-$("productName").value="";
-$("productDescription").value="";
-$("productPrice").value="";
-showStatus("تمت إضافة المنتج إلى السوق.");
-}catch(e){
-showStatus("تعذرت إضافة المنتج: "+e.message,true);
-}
-});
-
-document.querySelectorAll("[data-tab]").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelectorAll("[data-tab]").forEach(b=>{
-b.classList.remove("active");
-b.classList.add("secondary");
-});
-button.classList.add("active");
-button.classList.remove("secondary");
-$("postsTab").classList.toggle("hidden",button.dataset.tab!=="posts");
-$("marketTab").classList.toggle("hidden",button.dataset.tab!=="market");
-});
-});
-
-onAuthStateChanged(auth,user=>{
-$("authArea").classList.toggle("hidden",!!user);
-$("userArea").classList.toggle("hidden",!user);
-$("appArea").classList.toggle("hidden",!user);
-$("userEmail").textContent=user?.email||"";
-
-if(stopPosts)stopPosts();
-if(stopProducts)stopProducts();
-
-if(!user){
-$("postsList").textContent="سجّل الدخول لعرض المنشورات.";
-$("productsList").textContent="سجّل الدخول لعرض المنتجات.";
-showStatus("سجّل الدخول أو أنشئ حساباً للبدء.");
-return;
-}
-
-showStatus("تم الاتصال. يمكنك الآن النشر وإضافة المنتجات.");
-
-stopPosts=onSnapshot(
-query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50)),
-snap=>renderCollection("postsList",snap.docs,"post"),
-err=>showStatus("تعذر تحميل المنشورات. تحقق من قواعد Firestore: "+err.message,true)
-);
-
-stopProducts=onSnapshot(
-query(collection(db,"products"),orderBy("createdAt","desc"),limit(50)),
-snap=>renderCollection("productsList",snap.docs,"product"),
-err=>showStatus("تعذر تحميل المنتجات. تحقق من قواعد Firestore: "+err.message,true)
-);
-});
+  onAuthStateChanged(auth, user => {
+    $("authArea").classList.toggle("hidden", !!user);
+    $("userArea").classList.toggle("hidden", !user);
+    $("appArea").classList.toggle("hidden", !user);
+    $("userEmail").textContent = user?.email || "";
+    if (stopPosts) stopPosts(); if (stopProducts) stopProducts();
+    if (!user) {
+      $("postsList").textContent = "سجّل الدخول لعرض المنشورات.";
+      $("productsList").textContent = "سجّل الدخول لعرض المنتجات.";
+      showStatus("سجّل الدخول أو أنشئ حساباً للبدء.");
+      return;
+    }
+    showStatus("تم الاتصال. يمكنك الآن النشر وإضافة المنتجات.");
+    stopPosts = onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50)),
+      snap => renderCollection("postsList", snap.docs, "post"),
+      err => showStatus("تعذر تحميل المنشورات. تحقق من قواعد Firestore: " + err.message, true));
+    stopProducts = onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc"), limit(50)),
+      snap => renderCollection("productsList", snap.docs, "product"),
+      err => showStatus("تعذر تحميل المنتجات. تحقق من قواعد Firestore: " + err.message, true));
+  });
 </script>
 </body>
 </html>
-```
