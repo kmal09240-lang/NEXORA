@@ -89,7 +89,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-    signOut, onAuthStateChanged
+    signOut,  onAuthStateChanged, updateProfile
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot,
@@ -138,11 +138,7 @@
     try { await signInWithEmailAndPassword(auth, email, password); showStatus("تم تسجيل الدخول."); }
     catch(e) { showStatus("تعذر تسجيل الدخول: " + e.message, true); }
   });
-  $("logoutBtn").addEventListener("click", async () => {
-    try { await signOut(auth); showStatus("تم تسجيل الخروج."); }
-    catch(e) { showStatus("حدث خطأ أثناء تسجيل الخروج: " + e.message, true); }
-  });
-
+});
   function renderCollection(target, docs, kind) {
     const root = $(target);
     root.replaceChildren();
@@ -209,7 +205,7 @@
     $("authArea").classList.toggle("hidden", !!user);
     $("userArea").classList.toggle("hidden", !user);
     $("appArea").classList.toggle("hidden", !user);
-    $("userEmail").textContent = user?.email || "";
+     $("userEmail").textContent = user?.displayName || user?.email || "";
     if (stopPosts) stopPosts(); if (stopProducts) stopProducts();
     if (!user) {
       $("postsList").textContent = "سجّل الدخول لعرض المنشورات.";
