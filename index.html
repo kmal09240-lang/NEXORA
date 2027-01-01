@@ -37,8 +37,9 @@
       <div class="row">
         <button id="registerBtn">إنشاء حساب</button>
         <button id="loginBtn" class="secondary">تسجيل الدخول</button>
+        <button id="resetPasswordBtn" class="secondary">نسيت كلمة المرور؟</button>
       </div>
-      <p class="muted">أنشئ حساباً بالبريد الإلكتروني وكلمة المرور، أو سجّل الدخول إذا كان لديك حساب.</p>
+      <p class="muted">أنشئ حساباً بالبريد الإلكتروني وكلمة المرور، أو سجّل الدخول إذا كان لديك حساب. لاستعادة كلمة المرور أدخل بريدك الإلكتروني ثم اضغط «نسيت كلمة المرور؟».</p>
     </div>
     <div id="userArea" class="hidden">
       <p>مرحباً، <strong id="userEmail"></strong></p>
@@ -48,6 +49,13 @@
   </section>
 
   <section id="appArea" class="hidden">
+    <section class="card" id="profileArea">
+      <h2>ملفي الشخصي</h2>
+      <label for="displayName">اسمي الشخصي</label>
+      <input id="displayName" type="text" maxlength="60" placeholder="اكتب اسمك">
+      <button id="saveProfile">حفظ الملف الشخصي</button>
+      <p id="profileMessage" class="muted"></p>
+    </section>
     <div class="card">
       <div class="tabs">
         <button class="active" data-tab="posts">المنشورات</button>
@@ -60,16 +68,7 @@
         <p class="muted">هذه النسخة تحفظ النصوص في قاعدة البيانات. رفع الصور والفيديوهات يحتاج إعداد خدمة تخزين منفصلة.</p>
         <h2>أحدث المنشورات</h2>
         <div id="postsList"><p class="muted">جارٍ تحميل المنشورات...</p></div>
-      </section>```html
-<section class="card" id="profileArea">
-  <h2>ملفي الشخصي</h2>
-  <label>اسمي الشخصي</label>
-  <input id="displayName" type="text" placeholder="اكتب اسمك">
-  <button id="saveProfile">حفظ الملف الشخصي</button>
-  <p id="profileMessage" class="muted"></p>
-</section>
-```
-
+      </section>
       <section id="marketTab" class="hidden">
         <h2>أضف منتجاً إلى السوق</h2>
         <input id="productName" placeholder="اسم المنتج">
@@ -89,7 +88,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-    signOut,  onAuthStateChanged, updateProfile
+    signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot,
@@ -138,7 +137,36 @@
     try { await signInWithEmailAndPassword(auth, email, password); showStatus("تم تسجيل الدخول."); }
     catch(e) { showStatus("تعذر تسجيل الدخول: " + e.message, true); }
   });
-});
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await signOut(auth); showStatus("تم تسجيل الخروج."); }
+    catch(e) { showStatus("حدث خطأ أثناء تسجيل الخروج: " + e.message, true); }
+  });
+
+  $("resetPasswordBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    if (!email) return showStatus("اكتب بريدك الإلكتروني أولاً، ثم اضغط نسيت كلمة المرور.", true);
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showStatus("أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. افتح الرسالة واتبع التعليمات.");
+    } catch(e) {
+      showStatus("تعذر إرسال رابط الاستعادة: " + e.message, true);
+    }
+  });
+
+  $("saveProfile").addEventListener("click", async () => {
+    const name = $("displayName").value.trim();
+    if (!name) return showStatus("اكتب اسمك أولاً.", true);
+    try {
+      const user = requireUser();
+      await updateProfile(user, { displayName: name });
+      $("userEmail").textContent = name;
+      $("profileMessage").textContent = "تم حفظ اسمك بنجاح.";
+      showStatus("تم حفظ الملف الشخصي.");
+    } catch(e) {
+      showStatus("تعذر حفظ الاسم: " + e.message, true);
+    }
+  });
+
   function renderCollection(target, docs, kind) {
     const root = $(target);
     root.replaceChildren();
@@ -205,7 +233,8 @@
     $("authArea").classList.toggle("hidden", !!user);
     $("userArea").classList.toggle("hidden", !user);
     $("appArea").classList.toggle("hidden", !user);
-     $("userEmail").textContent = user?.displayName || user?.email || "";
+    $("userEmail").textContent = user?.displayName || user?.email || "";
+    if (user) $("displayName").value = user.displayName || "";
     if (stopPosts) stopPosts(); if (stopProducts) stopProducts();
     if (!user) {
       $("postsList").textContent = "سجّل الدخول لعرض المنشورات.";
