@@ -225,12 +225,16 @@
         <button class="active" data-tab="posts">المنشورات</button>
         <button class="secondary" data-tab="market">السوق التجاري</button>
       </div>
+<textarea id="postText"
+  placeholder="اكتب ما تريد مشاركته..."></textarea>
 
-      <section id="postsTab">
-        <h2>شارك منشوراً</h2>
-        <textarea id="postText"
-          placeholder="اكتب ما تريد مشاركته..."></textarea>
-        <button id="publishBtn">نشر الآن</button>
+<label for="postMedia">اختر صورة أو فيديو:</label>
+
+<input id="postMedia"
+  type="file"
+  accept="image/*,video/*">
+
+<button id="publishBtn">نشر الآن</button>
 
         <p class="muted">
           يمكنك نشر النصوص. وستظهر الصور والفيديوهات
